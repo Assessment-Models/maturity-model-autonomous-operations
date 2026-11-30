@@ -1,11 +1,15 @@
 # =============================================================================
-# touchpoints.yaml — CR-AM-13 Phase 2 DRAFT (mirror record)
+# touchpoints.yaml — CR-AM-13 v0.1.3-draft (mirror record; Operations v3 criterion remap)
 # Handshake & Touchpoint Model: Autonomous Operations ↔ Operations
 # Contract: maturity-touchpoint-contract v0.1.0-draft (technehub-labs/dea-metamodel)
 # =============================================================================
+#
+# Operations v3 remap (CR-OM-01): `theirs:` criterion ids updated to the
+# Operations v3 register (nine dimensions, D01..D09). Mapping table:
+# Assessment-Models/maturity-model-operations, migrations/v2-to-v3-map.yaml.
 id: dea:touchpoints-autonomous-operations-v1
 repo_id: maturity-model-autonomous-operations
-version: 0.1.2-draft
+version: 0.1.3-draft
 status: draft
 metamodel_version: 1.0.0
 description: >-
@@ -49,27 +53,28 @@ touchpoints:
   direction: consumes
   mapping_type: consumes
   summary: >-
-    The Operations Maturity Model's D5 reliability evidence (observability,
-    predictive detection, auto-remediation, SLO enforcement, unit economics)
-    feeds this model's Technology (3.3.x) and Operations (4.1.x/4.2.5)
+    The Operations Maturity Model's reliability and technology-operations
+    evidence — observability and predictive detection, guarded
+    auto-remediation (D07), SLO enforcement (D04), operational cost
+    telemetry (D09) — feeds this model's Technology (3.3.x) and Operations (4.1.x/4.2.5)
     criteria. This register already declares derived-from (extends) toward
     dea:maturity-operations; this record formalizes the reciprocity.
   overlap_resolution: >-
-    Automation of known failure modes is assessed BY THE PEER (D5, up to
+    Automation of known failure modes is assessed BY THE PEER (D07, up to
     auto-remediation). Closed-loop, intent-driven autonomy (OODA ownership)
     is assessed HERE. Boundary: who owns the OODA stages.
   criteria_mapping:
   - ours: 3.3.8            # Observability & Event Intelligence
-    theirs: OPS-D5-SD1-C01
+    theirs: OPS-D07-SD01-C01    # was OPS-D5-SD1-C01
     note: evidence single-assessed by the peer; this model cites it
   - ours: 4.1.1            # Detect Anomaly Event (gated criterion)
-    theirs: OPS-D5-SD3-C07
+    theirs: OPS-D07-SD05-C02    # was OPS-D5-SD3-C07
   - ours: 4.1.2            # Demarcate and locate root-cause
-    theirs: OPS-D5-SD2-C05
+    theirs: OPS-D08-SD05-C03    # was OPS-D5-SD2-C05
   - ours: 3.1.3            # Intelligent Closed Loop Orchestration
-    theirs: OPS-D5-SD4-C09
+    theirs: OPS-D07-SD04-C01    # was OPS-D5-SD4-C09
   - ours: 4.2.5            # SLO & Error Budget Management
-    theirs: OPS-D5-SD4-C10
+    theirs: OPS-D04-SD04-C02    # was OPS-D5-SD4-C10
   - ours: 3.3.6            # Resource Optimization
-    theirs: OPS-D5-SD4-C11
+    theirs: OPS-D09-SD02-C02    # was OPS-D5-SD4-C11
   reciprocity: mirrors-tp-ops-x-autonomous-operations
